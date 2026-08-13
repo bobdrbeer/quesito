@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Una domanda importante ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            position: relative;
+            border: none;
+            padding: 16px 45px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .si {
+            background: #4caf50;
+            color: white;
+        }
+
+        .no {
+            background: #f44336;
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+        .message {
+            margin-top: 35px;
+            min-height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            border-radius: 15px;
+            background: #fff7f7;
+            color: #444;
+            font-size: 18px;
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .heart {
+            font-size: 45px;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .buttons {
+                gap: 15px;
+            }
+
+            button {
+                width: 100%;
+                font-size: 18px;
+            }
+
+            .message {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heart">❤️</div>
+
+        <h1>
+            Passiamo a prendere le birre Barley per stasera?
+        </h1>
+
+        <div class="buttons">
+
+            <button class="si"
+                    onmouseenter="mostraMessaggio('si')"
+                    ontouchstart="mostraMessaggio('si')">
+                SI
+            </button>
+
+            <button class="no"
+                    onmouseenter="mostraMessaggio('no')"
+                    ontouchstart="mostraMessaggio('no')">
+                NO
+            </button>
+
+        </div>
+
+        <div id="message" class="message"></div>
+
+    </div>
+
+    <script>
+
+        function mostraMessaggio(risposta) {
+
+            const message = document.getElementById("message");
+
+            if (risposta === "si") {
+
+                message.innerHTML =
+                    "Certo amore, ottima idea!<br>" +
+                    "Passiamo a prenderle, ti accompagno io";
+
+            } else {
+
+                message.innerHTML =
+                    "No, mi dispiace amore è un ottimaidea <br>" +
+                    "Passa da solo a prenderle";
+
+            }
+
+            message.classList.add("visible");
+        }
+
+    </script>
+
+</body>
+</html>
